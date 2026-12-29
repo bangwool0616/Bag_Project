@@ -386,7 +386,7 @@
   function renderViewerContent() {
     const item = ARCHIVE_ITEMS[activeIndex];
     const src = viewerShowsBag ? item.media : (item.modelMedia || item.media);
-    viewerMedia.innerHTML = `<img src="${src}" alt="${item.title}" /><span class="viewer-path">${src}</span>`;
+    viewerMedia.innerHTML = `<img src="${src}" alt="${item.title}" />`;
     modeToggle.textContent = viewerShowsBag ? "model view" : "bag view";
   }
 
@@ -491,6 +491,30 @@
 
     requestAnimationFrame(tick);
   }
+
+  // 모든 버튼·로고 링크(동적 생성 버튼 포함)에 반투명 셀로판지 호버 커서 + 이탈/클릭 시 픽셀 파편 효과 적용
+  document.addEventListener("pointerover", (e) => {
+    if (isTouchDevice()) return;
+    const btn = e.target.closest("button, .mark");
+    if (!btn) return;
+    if (btn.contains(e.relatedTarget)) return;
+    setCursor("hover", "");
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    if (isTouchDevice()) return;
+    const btn = e.target.closest("button, .mark");
+    if (!btn) return;
+    if (btn.contains(e.relatedTarget)) return;
+    setCursor("");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (isTouchDevice()) return;
+    const btn = e.target.closest("button, .mark");
+    if (!btn) return;
+    spawnPixelBurst(curX, curY);
+  });
 
   window.addEventListener("resize", () => {
     recalcBounds();
