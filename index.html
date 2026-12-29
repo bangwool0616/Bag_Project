@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>untitled — bag archive</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- 아주 은은한 필름 그레인 텍스처 -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 커서 따라다니는 미니멀 포인터 -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- 극단적으로 덜어낸 고정 헤더 -->
+  <header class="topbar">
+    <a href="#stage" class="mark">(bags)</a>
+    <nav class="nav" aria-label="navigation">
+      <button class="nav-link active" data-mode="panorama">(reel)</button>
+      <button class="nav-link" data-mode="index">(index)</button>
+      <button class="nav-link" data-mode="about">(info)</button>
+    </nav>
+    <div class="meta-right">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="counter" id="frameCounter">01 / 03</span>
+    </div>
+  </header>
+
+  <!-- 1. 메인 인터렉티브 파노라마 릴 (드래그 · 휠 · 관성 스크롤) -->
+  <main class="viewport is-active" id="panoramaView" aria-label="bag lookbook reel">
+    <div class="rail" id="rail">
+      <!-- assets/js/app.js 가 data.js 를 읽어 연속 파노라마 프레임을 배치합니다 -->
+    </div>
+
+    <!-- 하단 미세한 진행 바 + 현재 프레임 메타 -->
+    <footer class="hud">
+      <div class="hud-left">
+        <span class="hud-title" id="hudTitle">—</span>
+        <span class="hud-sub" id="hudSub">hover to reveal bag · drag or scroll</span>
+      </div>
+      <div class="hud-progress" aria-hidden="true">
+        <div class="hud-progress-fill" id="progressFill"></div>
+      </div>
+      <div class="hud-right">
+        <span class="hud-tag" id="hudTag">SOFT FOCUS / 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 2. 인덱스 뷰 (리스트 + 커서 따라다니는 실시간 프리뷰) -->
+  <section class="index-view" id="indexView" aria-label="archive index">
+    <div class="index-list" id="indexList"></div>
+    <div class="index-preview" id="indexPreview" aria-hidden="true">
+      <div class="preview-frame" id="previewFrame"></div>
+    </div>
+  </section>
+
+  <!-- 3. info 오버레이 -->
+  <section class="info-view" id="infoView" aria-label="information">
+    <div class="info-inner">
+      <p class="info-kicker">(info)</p>
+      <p class="info-lead">
+        이 웹 사이트는 프로젝트를 위한 테스트용 웹 사이트 입니다.
+      </p>
+      <dl class="info-specs">
+        <!-- <div>
+          <dt>media</dt>
+          <dd><code>assets/images/bag_1~3_look.png</code> · <code>bag_1~3.png</code></dd>
+        </div>
+        <div>
+          <dt>data</dt>
+          <dd><code>assets/js/data.js</code></dd>
+        </div>
+        <div>
+          <dt>mood</dt>
+          <dd>hazy pastel lookbook / neutral shell &amp; bold lining / film grain</dd>
+        </div> -->
+      </dl>
+    </div>
+  </section>
+
+  <!-- 풀스크린 컷 상세 뷰어 -->
+  <div class="viewer" id="viewer" aria-hidden="true">
+    <button class="viewer-close" id="viewerClose" aria-label="close">(close)</button>
+    <div class="viewer-stage" id="viewerStage">
+      <div class="viewer-media" id="viewerMedia"></div>
+    </div>
+    <div class="viewer-meta">
+      <div>
+        <span class="viewer-num" id="viewerNum">01</span>
+        <h2 class="viewer-title" id="viewerTitle">—</h2>
+        <p class="viewer-note" id="viewerNote"></p>
+      </div>
+      <div class="viewer-controls">
+        <button class="viewer-btn" id="prevBtn">← prev</button>
+        <button class="viewer-btn" id="nextBtn">next →</button>
+        <button class="viewer-btn" id="modeToggle">bag view</button>
+        <button class="viewer-btn accent" id="focusToggle">sharp</button>
+      </div>
+    </div>
+    <div class="viewer-specs" id="viewerSpecs"></div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
